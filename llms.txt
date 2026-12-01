@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>นพ.ปุณดุลย์ | ศัลยแพทย์กระดูกและข้อ (พัทยา - ระยอง)</title>
+  <meta name="description" content="นพ.ปุณดุลย์ ศัลยแพทย์ออร์โธปิดิกส์ เชี่ยวชาญการผ่าตัดกระดูกหักแผลเล็ก เปลี่ยนข้อเข่า-ข้อสะโพกเทียม และกระดูกเด็ก ออกตรวจ รพ.จอมเทียน รพ.กรุงเทพพัทยา และ รพ.กรุงเทพระยอง" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt" />
+
+  <!-- Structured Data (Schema.org) สำหรับ AI Search และ Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    "name": "นพ.ปุณดุลย์ (Dr. Pundul)",
+    "medicalSpecialty": [
+      "OrthopedicSurgery",
+      "PediatricOrthopedics",
+      "TraumaSurgery"
+    ],
+    "description": "ศัลยแพทย์ออร์โธปิดิกส์ เชี่ยวชาญการผ่าตัดกระดูกหักจากอุบัติเหตุ (MIPO), ผ่าตัดเปลี่ยนข้อเข่าและข้อสะโพกเทียม (TKA, DAA THA) และโรคกระดูกและข้อในเด็ก",
+    "areaServed": ["Pattaya", "Chonburi", "Rayong"],
+    "hospitalAffiliation": [
+      {
+        "@type": "Hospital",
+        "name": "โรงพยาบาลจอมเทียน (Jomtien Hospital)",
+        "address": { "@type": "PostalAddress", "addressLocality": "Pattaya", "addressRegion": "Chonburi", "addressCountry": "TH" }
+      },
+      {
+        "@type": "Hospital",
+        "name": "โรงพยาบาลกรุงเทพพัทยา (Bangkok Hospital Pattaya)",
+        "address": { "@type": "PostalAddress", "addressLocality": "Pattaya", "addressRegion": "Chonburi", "addressCountry": "TH" }
+      },
+      {
+        "@type": "Hospital",
+        "name": "โรงพยาบาลกรุงเทพระยอง (Bangkok Hospital Rayong)",
+        "address": { "@type": "PostalAddress", "addressLocality": "Rayong", "addressRegion": "Rayong", "addressCountry": "TH" }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Sarabun", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 32px 16px; }
+    header .inner { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 1.8rem; color: var(--primary); margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 16px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { background: #e0f2fe; color: #0369a1; padding: 4px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 500; }
+    
+    section { margin-top: 32px; }
+    h2 { font-size: 1.35rem; margin-bottom: 16px; border-left: 4px solid var(--primary); padding-left: 12px; }
+    
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .card h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 8px; }
+    
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-btn { background: var(--card); border: 1px solid var(--border); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    
+    .case-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+    .case-meta { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+    .case-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; }
+    .case-row { margin-bottom: 8px; font-size: 0.95rem; }
+    .case-label { font-weight: 600; color: var(--text); }
+    .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: #f1f5f9; color: var(--muted); font-size: 0.8rem; padding: 2px 8px; border-radius: 4px; }
+    
+    footer { margin-top: 48px; padding: 24px 16px; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="inner">
+      <h1>นพ.ปุณดุลย์ (Dr. Pundul)</h1>
+      <p class="subtitle">ศัลยแพทย์ออร์โธปิดิกส์ (กระดูกและข้อ) • อุบัติเหตุกระดูกหัก • ผ่าตัดเปลี่ยนข้อเทียม • กระดูกเด็ก</p>
+      <div class="badges">
+        <span class="badge">รพ.จอมเทียน พัทยา</span>
+        <span class="badge">รพ.กรุงเทพพัทยา</span>
+        <span class="badge">รพ.กรุงเทพระยอง</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>แนวทางการรักษาและขอบเขตความเชี่ยวชาญ</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>อุบัติเหตุกระดูกหัก (Trauma)</h3>
+          <p>ผ่าตัดยึดตรึงกระดูกหักซับซ้อนด้วยเทคนิคแผลเล็ก (MIPO / LCP) ลดการบาดเจ็บของกล้ามเนื้อ เพื่อให้เริ่มขยับและลงน้ำหนักได้เร็ว</p>
+        </div>
+        <div class="card">
+          <h3>เปลี่ยนข้อเข่า-ข้อสะโพกเทียม</h3>
+          <p>ผ่าตัดเปลี่ยนข้อเข่าเทียม (TKA) และข้อสะโพกเทียมแบบเข้าทางด้านหน้าไม่ตัดกล้ามเนื้อ (Direct Anterior Approach) วางแผนการฟื้นตัวรายบุคคล</p>
+        </div>
+        <div class="card">
+          <h3>ศัลยกรรมกระดูกเด็ก</h3>
+          <p>ตรวจวินิจฉัยภาวะเท้าแบน เท้าปุก ความผิดปกติของการเดิน ข้อสะโพกเคลื่อนในเด็ก และอุบัติเหตุกระดูกหักในเด็ก</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>คลังตัวอย่างเคสการรักษา (Clinical Case Log)</h2>
+      <div class="filters" id="filter-buttons">
+        <button class="filter-btn active" data-filter="ALL">ทั้งหมด</button>
+        <button class="filter-btn" data-filter="Trauma">อุบัติเหตุกระดูกหัก</button>
+        <button class="filter-btn" data-filter="Joint Arthroplasty">ผ่าตัดเปลี่ยนข้อเทียม</button>
+        <button class="filter-btn" data-filter="Pediatric">กระดูกและข้อในเด็ก</button>
+      </div>
+      <div id="case-list">กำลังโหลดข้อมูลเคส...</div>
+    </section>
+
+    <section>
+      <h2>สถานที่ออกตรวจและนัดหมาย</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>โรงพยาบาลจอมเทียน</h3>
+          <p>แผนกศัลยกรรมกระดูกและข้อ (พัทยา)</p>
+        </div>
+        <div class="card">
+          <h3>โรงพยาบาลกรุงเทพพัทยา</h3>
+          <p>ศูนย์กระดูกและข้อ (พัทยา)</p>
+        </div>
+        <div class="card">
+          <h3>โรงพยาบาลกรุงเทพระยอง</h3>
+          <p>คลินิกศัลยกรรมกระดูกและข้อ (ระยอง)</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ข้อมูลเคสตัวอย่างทั้งหมดจัดทำเพื่อการให้ความรู้ทางการแพทย์ โดยปกปิดข้อมูลส่วนบุคคลของผู้ป่วยตามมาตรฐานจริยธรรมวิชาชีพ
+  </footer>
+
+  <script>
+    let allCases = [];
+
+    async function loadCases() {
+      try {
+        const res = await fetch('./cases.json');
+        allCases = await res.json();
+        renderCases('ALL');
+      } catch (e) {
+        document.getElementById('case-list').innerHTML = '<p>ไม่สามารถโหลดข้อมูลเคสได้ในขณะนี้</p>';
+      }
+    }
+
+    function renderCases(filter) {
+      const container = document.getElementById('case-list');
+      const filtered = filter === 'ALL' ? allCases : allCases.filter(c => c.category === filter);
+      
+      container.innerHTML = filtered.map(c => `
+        <article class="case-card">
+          <div class="case-meta">${c.category_th} • ${c.hospital}</div>
+          <div class="case-title">${c.title}</div>
+          <div class="case-row"><span class="case-label">อาการเริ่มต้น:</span> ${c.patient_context}</div>
+          <div class="case-row"><span class="case-label">เหตุผลการเลือกวิธีรักษา:</span> ${c.clinical_reasoning}</div>
+          <div class="case-row"><span class="case-label">หัตถการ:</span> ${c.procedure}</div>
+          <div class="case-row"><span class="case-label">การฟื้นตัว:</span> ${c.recovery}</div>
+          <div class="tags">
+            ${c.tags.map(t => `<span class="tag">#${t}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('filter-buttons').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-btn')) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      renderCases(e.target.dataset.filter);
+    });
+
+    loadCases();
+  </script>
+</body>
+</html>
