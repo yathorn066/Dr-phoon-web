@@ -1,15 +1,239 @@
-# นพ.ปุณ (Dr.Phoon) - ศัลยแพทย์ออร์โธปิดิกส์ (Orthopedic Surgeon)
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>นพ.ปุณดุลย์ (Dr.Phoon) - ศัลยแพทย์ออร์โธปิดิกส์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #e8f1f8;
+      --accent: #008080;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+    }
 
-## ความเชี่ยวชาญหลัก (Clinical & Surgical Specialties)
-- ศัลยกรรมกระดูกและข้อทั่วไป และอุบัติเหตุทางกระดูก (Adult Orthopedics & Trauma): การผ่าตัดยึดตรึงกระดูกหักด้วยเทคนิคแผลเล็ก (MIPO), Locking Compression Plate (LCP), PFNA
-- ศัลยกรรมเปลี่ยนข้อเทียม (Joint Arthroplasty): ผ่าตัดเปลี่ยนข้อเข่าเทียม (Total Knee Arthroplasty - TKA), ผ่าตัดเปลี่ยนข้อสะโพกเทียมแบบเข้าทางด้านหน้า (Direct Anterior Approach THA)
-- ศัลยกรรมกระดูกและข้อในเด็ก (Pediatric Orthopedics): ภาวะเท้าแบน (Flatfoot), เท้าปุก (Clubfoot), ความผิดปกติของการเดิน, ข้อสะโพกเจริญผิดปกติในเด็ก (DDH), กระดูกหักบริเวณข้อศอกและแขนในเด็ก (Supracondylar fracture, Chronic Monteggia)
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-## สถานที่ออกตรวจและผ่าตัด (Hospital Affiliations)
-1. โรงพยาบาลจอมเทียน (Jomtien Hospital) - พัทยา, ชลบุรี
-2. โรงพยาบาลกรุงเทพพัทยา (Bangkok Hospital Pattaya) - พัทยา, ชลบุรี
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
 
-## แนวทางการรักษา (Clinical Philosophy)
-- ประเมินทางเลือกการรักษาแบบไม่ผ่าตัดก่อนเสมอหากมีข้อบ่งชี้ที่เหมาะสม
-- หากจำเป็นต้องผ่าตัด เน้นเทคนิคที่บาดเจ็บต่อเนื้อเยื่อน้อยที่สุด (Minimally Invasive) เพื่อให้ผู้ป่วยฟื้นตัวและกลับมาใช้งานได้เร็ว
-- ให้ข้อมูลทางเลือก ความเสี่ยง และประเมินค่าใช้จ่าย/สิทธิ์ประกันสุขภาพอย่างชัดเจนก่อนตัดสินใจผ่าตัด
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1a659e 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: -1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.75rem;
+    }
+
+    li strong {
+      color: var(--primary);
+    }
+
+    .hospital-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .hospital-box {
+      background: var(--primary-light);
+      padding: 1.25rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .hospital-box h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .hospital-box span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .cases-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .case-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      background: #fafafa;
+    }
+
+    .case-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+
+    .case-item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .case-item p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      .card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>นพ.ปุณดุลย์ (Dr. Phoon)</h1>
+    <p>ศัลยแพทย์ออร์โธปิดิกส์ (Orthopedic Surgeon)</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>ความเชี่ยวชาญหลัก (Clinical & Surgical Specialties)</h2>
+      <ul>
+        <li><strong>ศัลยกรรมกระดูกและข้อทั่วไป และอุบัติเหตุทางกระดูก (Adult Orthopedics & Trauma):</strong> การผ่าตัดยึดตรึงกระดูกหักด้วยเทคนิคแผลเล็ก (MIPO), Locking Compression Plate (LCP), PFNA</li>
+        <li><strong>ศัลยกรรมเปลี่ยนข้อเทียม (Joint Arthroplasty):</strong> ผ่าตัดเปลี่ยนข้อเข่าเทียม (Total Knee Arthroplasty - TKA), ผ่าตัดเปลี่ยนข้อสะโพกเทียมแบบเข้าทางด้านหน้า (Direct Anterior Approach THA)</li>
+        <li><strong>ศัลยกรรมกระดูกและข้อในเด็ก (Pediatric Orthopedics):</strong> ภาวะเท้าแบน (Flatfoot), เท้าปุก (Clubfoot), ความผิดปกติของการเดิน, ข้อสะโพกเจริญผิดปกติในเด็ก (DDH), กระดูกหักบริเวณข้อศอกและแขนในเด็ก (Supracondylar fracture, Chronic Monteggia)</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>สถานที่ออกตรวจและผ่าตัด (Hospital Affiliations)</h2>
+      <div class="hospital-grid">
+        <div class="hospital-box">
+          <h3>โรงพยาบาลจอมเทียน</h3>
+          <span>Jomtien Hospital • พัทยา, ชลบุรี</span>
+        </div>
+        <div class="hospital-box">
+          <h3>โรงพยาบาลกรุงเทพระยอง</h3>
+          <span>Bangkok Hospital Rayong • ระยอง</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>แนวทางการรักษา (Clinical Philosophy)</h2>
+      <ul>
+        <li>ประเมินทางเลือกการรักษาแบบไม่ผ่าตัดก่อนเสมอหากมีข้อบ่งชี้ที่เหมาะสม</li>
+        <li>หากจำเป็นต้องผ่าตัด เน้นเทคนิคที่บาดเจ็บต่อเนื้อเยื่อน้อยที่สุด (Minimally Invasive) เพื่อให้ผู้ป่วยฟื้นตัวและกลับมาใช้งานได้เร็ว</li>
+        <li>ให้ข้อมูลทางเลือก ความเสี่ยง และประเมินค่าใช้จ่าย/สิทธิ์ประกันสุขภาพอย่างชัดเจนก่อนตัดสินใจผ่าตัด</li>
+      </ul>
+    </section>
+
+    <section class="card" id="cases-section" style="display: none;">
+      <h2>ตัวอย่างกรณีศึกษาการรักษา (Clinical Case Highlights)</h2>
+      <div class="cases-grid" id="cases-container"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 นพ.ปุณดุลย์ กระดูกและข้อ (#หมอปุณกระดูกและข้อ)</p>
+  </footer>
+
+  <script>
+    fetch('cases.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Network response was not ok');
+        return response.json();
+      })
+      .then(data => {
+        const casesList = Array.isArray(data) ? data : (data.cases || []);
+        if (casesList.length > 0) {
+          const section = document.getElementById('cases-section');
+          const container = document.getElementById('cases-container');
+          section.style.display = 'block';
+
+          casesList.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'case-item';
+            div.innerHTML = `
+              ${item.category ? `<span class="case-tag">${item.category}</span>` : ''}
+              <h3>${item.title || 'กรณีศึกษาทางออร์โธปิดิกส์'}</h3>
+              <p>${item.summary || item.description || ''}</p>
+            `;
+            container.appendChild(div);
+          });
+        }
+      })
+      .catch(err => console.log('Cases not loaded:', err));
+  </script>
+
+</body>
+</html>
