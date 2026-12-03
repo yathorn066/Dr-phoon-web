@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จัดการเคสการรักษา - หมอปุณ Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #e8f1f8;
+      --danger: #dc2626;
+      --success: #059669;
+      --text: #1e293b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 1rem;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 650px; margin: 0 auto; }
+
+    .header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.25rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 { font-size: 1.25rem; }
+    .header a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      background: rgba(255,255,255,0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--primary-light);
+      padding-bottom: 0.4rem;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    textarea { min-height: 85px; resize: vertical; }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 0.5rem;
+      background: var(--primary-light);
+      border-radius: 8px;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    .preview-box {
+      margin-top: 0.75rem;
+      display: none;
+      background: #0f172a;
+      padding: 0.5rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .preview-box img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #475569; color: #fff; font-size: 0.85rem; padding: 0.5rem; }
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      width: auto;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .status {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status.success { background: #d1fae5; color: #065f46; display: block; }
+    .status.error { background: #fee2e2; color: #991b1b; display: block; }
+    .status.loading { background: #e0f2fe; color: #075985; display: block; }
+
+    .case-list-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      margin-bottom: 0.75rem;
+      background: #f8fafc;
+    }
+
+    .case-list-item h4 { font-size: 0.95rem; color: var(--primary); }
+    .case-list-item p { font-size: 0.85rem; color: #475569; margin-top: 0.25rem; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Admin • จัดการเคสหมอปุณ</h1>
+    <a href="index.html">ดูหน้าเว็บ →</a>
+  </div>
+
+  <!-- ตั้งค่า Token -->
+  <div class="card">
+    <h2>1. ตั้งค่าการเชื่อมต่อ GitHub (ใส่ครั้งเดียว)</h2>
+    <div class="form-group">
+      <label for="gh-token">GitHub Personal Access Token</label>
+      <input type="password" id="gh-token" placeholder="วางรหัส github_pat_... ที่นี่">
+    </div>
+    <button class="btn btn-secondary" onclick="saveToken()">บันทึกรหัสผ่านไว้ในเครื่องนี้</button>
+    <div id="token-status" class="status"></div>
+  </div>
+
+  <!-- ฟอร์มเพิ่มเคสใหม่ -->
+  <div class="card">
+    <h2>2. เพิ่มเคสใหม่ + อัปโหลดรูป X-ray</h2>
+    <form id="case-form" onsubmit="handlePublish(event)">
+      <div class="form-group">
+        <label for="category">หมวดหมู่การรักษา (Category)</label>
+        <select id="category">
+          <option value="Adult Trauma / MIPO">Adult Trauma / MIPO</option>
+          <option value="Joint Arthroplasty">Joint Arthroplasty (TKA / DAA THA)</option>
+          <option value="Pediatric Orthopedics">Pediatric Orthopedics</option>
+          <option value="General Orthopedics">General Orthopedics</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="image-file">รูปภาพประกอบ / X-ray (ไม่บังคับ - ย่อขนาดให้อัตโนมัติ)</label>
+        <input type="file" id="image-file" accept="image/*" onchange="previewImage(event)">
+        <div class="preview-box" id="preview-box">
+          <img id="preview-img" src="" alt="Preview">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="title-th">หัวข้อเคส (ภาษาไทย) *</label>
+        <input type="text" id="title-th" required placeholder="เช่น ผ่าตัดยึดกระดูกต้นขาหักด้วยเทคนิคแผลเล็ก">
+      </div>
+
+      <div class="form-group">
+        <label for="summary-th">รายละเอียดเคส (ภาษาไทย) *</label>
+        <textarea id="summary-th" required placeholder="สรุปอาการ วิธีการผ่าตัด และผลการฟื้นตัว..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="title-en">หัวข้อเคส (ภาษาอังกฤษ - English Title)</label>
+        <input type="text" id="title-en" placeholder="e.g. Minimally Invasive Plate Osteosynthesis for Femur Fracture">
+      </div>
+
+      <div class="form-group">
+        <label for="summary-en">รายละเอียดเคส (ภาษาอังกฤษ - English Summary)</label>
+        <textarea id="summary-en" placeholder="Clinical presentation, surgical technique, and outcome..."></textarea>
+      </div>
+
+      <button type="submit" id="submit-btn" class="btn btn-primary">บันทึกและเผยแพร่ขึ้นเว็บไซต์</button>
+      <div id="publish-status" class="status"></div>
+    </form>
+  </div>
+
+  <!-- จัดการเคสที่มีอยู่ -->
+  <div class="card">
+    <h2>3. รายการเคสปัจจุบันบนเว็บไซต์</h2>
+    <div id="existing-cases">กำลังโหลดข้อมูล...</div>
+  </div>
+</div>
+
+<script>
+  const REPO_OWNER = 'yathorn066';
+  const REPO_NAME = 'Dr-phoon-web';
+  const BRANCH = 'main';
+
+  let currentCases = [];
+  let casesFileSha = '';
+
+  window.onload = () => {
+    const savedToken = localStorage.getItem('dr_phoon_gh_token');
+    if (savedToken) {
+      document.getElementById('gh-token').value = savedToken;
+      loadExistingCases();
+    } else {
+      document.getElementById('existing-cases').innerHTML = '<p style="font-size:0.9rem;color:#64748b;">กรุณาใส่ GitHub Token ด้านบนก่อนเพื่อโหลดและจัดการเคส</p>';
+    }
+  };
+
+  function saveToken() {
+    const token = document.getElementById('gh-token').value.trim();
+    const statusEl = document.getElementById('token-status');
+    if (!token) {
+      statusEl.className = 'status error';
+      statusEl.textContent = 'กรุณากรอก Token ก่อนบันทึก';
+      return;
+    }
+    localStorage.setItem('dr_phoon_gh_token', token);
+    statusEl.className = 'status success';
+    statusEl.textContent = 'บันทึก Token ในเบราว์เซอร์เรียบร้อยแล้ว';
+    loadExistingCases();
+  }
+
+  function previewImage(event) {
+    const file = event.target.files[0];
+    const box = document.getElementById('preview-box');
+    const img = document.getElementById('preview-img');
+    if (file) {
+      img.src = URL.createObjectURL(file);
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
+    }
+  }
+
+  // ย่อขนาดรูปภาพให้กว้างไม่เกิน 1200px และแปลงเป็น Base64 JPEG
+  function compressImageToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = (e) => {
+        const img = new Image();
+        img.src = e.target.result;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 1200;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > MAX_WIDTH) {
+            height = Math.round((height * MAX_WIDTH) / width);
+            width = MAX_WIDTH;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          resolve(dataUrl.split(',')[1]);
+        };
+        img.onerror = reject;
+      };
+      reader.onerror = reject;
+    });
+  }
+
+  // รองรับการเข้ารหัส UTF-8 ภาษาไทยสำหรับ GitHub API
+  function utf8ToBase64(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  function base64ToUtf8(str) {
+    return decodeURIComponent(escape(atob(str)));
+  }
+
+  async function loadExistingCases() {
+    const token = localStorage.getItem('dr_phoon_gh_token');
+    const listEl = document.getElementById('existing-cases');
+    if (!token) return;
+
+    try {
+      const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/cases.json?ref=${BRANCH}`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github.v3+json'
+        },
+        cache: 'no-store'
+      });
+
+      if (!res.ok) throw new Error('ไม่สามารถดึงข้อมูล cases.json ได้ (ตรวจสอบสิทธิ์ Token)');
+
+      const data = await res.json();
+      casesFileSha = data.sha;
+      const decoded = base64ToUtf8(data.content.replace(/\n/g, ''));
+      const parsed = JSON.parse(decoded);
+      currentCases = Array.isArray(parsed) ? parsed : (parsed.cases || []);
+
+      renderExistingList();
+    } catch (err) {
+      listEl.innerHTML = `<p style="color:#dc2626;font-size:0.9rem;">${err.message}</p>`;
+    }
+  }
+
+  function renderExistingList() {
+    const listEl = document.getElementById('existing-cases');
+    if (currentCases.length === 0) {
+      listEl.innerHTML = '<p style="font-size:0.9rem;color:#64748b;">ยังไม่มีเคสในระบบ</p>';
+      return;
+    }
+
+    listEl.innerHTML = '';
+    currentCases.forEach((item, index) => {
+      const div = document.createElement('div');
+      div.className = 'case-list-item';
+      div.innerHTML = `
+        <h4>${index + 1}. ${item.title}</h4>
+        <p>หมวดหมู่: ${item.category || '-'} ${item.image ? `• รูปภาพ: ${item.image}` : ''}</p>
+        <button class="btn btn-danger" onclick="deleteCase(${index})">ลบเคสนี้</button>
+      `;
+      listEl.appendChild(div);
+    });
+  }
+
+  async function handlePublish(event) {
+    event.preventDefault();
+    const token = localStorage.getItem('dr_phoon_gh_token');
+    const statusEl = document.getElementById('publish-status');
+    const btn = document.getElementById('submit-btn');
+
+    if (!token) {
+      statusEl.className = 'status error';
+      statusEl.textContent = 'กรุณาใส่และบันทึก GitHub Token ในข้อ 1 ก่อน';
+      return;
+    }
+
+    btn.disabled = true;
+    statusEl.className = 'status loading';
+    statusEl.textContent = 'กำลังอัปโหลดข้อมูลเข้า GitHub...';
+
+    try {
+      const fileInput = document.getElementById('image-file');
+      let uploadedFileName = '';
+
+      // 1. หากมีการเลือกรูป ให้อัปโหลดรูปขึ้น GitHub ก่อน
+      if (fileInput.files.length > 0) {
+        statusEl.textContent = 'กำลังย่อขนาดและอัปโหลดรูป X-ray...';
+        const file = fileInput.files[0];
+        const base64Img = await compressImageToBase64(file);
+        uploadedFileName = `case-${Date.now()}.jpg`;
+
+        const imgRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${uploadedFileName}`, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: `Upload case image ${uploadedFileName}`,
+            content: base64Img,
+            branch: BRANCH
+          })
+        });
+
+        if (!imgRes.ok) throw new Error('อัปโหลดรูปภาพไม่สำเร็จ');
+      }
+
+      // 2. เพิ่มเคสใหม่ไว้บนสุดของรายการ
+      statusEl.textContent = 'กำลังอัปเดตฐานข้อมูล cases.json...';
+      const newCase = {
+        category: document.getElementById('category').value,
+        title: document.getElementById('title-th').value.trim(),
+        summary: document.getElementById('summary-th').value.trim(),
+        title_en: document.getElementById('title-en').value.trim(),
+        summary_en: document.getElementById('summary-en').value.trim()
+      };
+      if (uploadedFileName) {
+        newCase.image = uploadedFileName;
+      }
+
+      const updatedCases = [newCase, ...currentCases];
+      await saveCasesJson(token, updatedCases, `Add new case: ${newCase.title}`);
+
+      // รีเซ็ตฟอร์มและโหลดรายการใหม่
+      document.getElementById('case-form').reset();
+      document.getElementById('preview-box').style.display = 'none';
+      statusEl.className = 'status success';
+      statusEl.textContent = 'สำเร็จ! เผยแพร่เคสเรียบร้อยแล้ว (หน้าเว็บหลักจะอัปเดตภายใน 15–30 วินาที)';
+      await loadExistingCases();
+
+    } catch (err) {
+      statusEl.className = 'status error';
+      statusEl.textContent = `เกิดข้อผิดพลาด: ${err.message}`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function deleteCase(index) {
+    if (!confirm('ยืนยันการลบเคสนี้ออกจากหน้าเว็บใช่หรือไม่?')) return;
+    const token = localStorage.getItem('dr_phoon_gh_token');
+    const statusEl = document.getElementById('publish-status');
+
+    try {
+      const removed = currentCases[index];
+      const updatedCases = currentCases.filter((_, i) => i !== index);
+      await saveCasesJson(token, updatedCases, `Delete case: ${removed.title}`);
+      statusEl.className = 'status success';
+      statusEl.textContent = 'ลบเคสเรียบร้อยแล้ว (หน้าเว็บหลักจะอัปเดตภายใน 15–30 วินาที)';
+      await loadExistingCases();
+    } catch (err) {
+      alert('ลบข้อมูลไม่สำเร็จ: ' + err.message);
+    }
+  }
+
+  async function saveCasesJson(token, casesArray, commitMsg) {
+    const jsonString = JSON.stringify(casesArray, null, 2);
+    const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/cases.json`, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: commitMsg,
+        content: utf8ToBase64(jsonString),
+        sha: casesFileSha,
+        branch: BRANCH
+      })
+    });
+
+    if (!res.ok) throw new Error('อัปเดตไฟล์ cases.json ไม่สำเร็จ');
+  }
+</script>
+
+</body>
+</html>
