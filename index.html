@@ -19,11 +19,7 @@
       --border: #e2e8f0;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Prompt', sans-serif;
@@ -37,7 +33,6 @@
       color: #ffffff;
       padding: 1.5rem 1.5rem 3.5rem;
       text-align: center;
-      position: relative;
     }
 
     .nav-lang {
@@ -48,47 +43,30 @@
     }
 
     .lang-btn {
-      display: inline-block;
       background: rgba(255, 255, 255, 0.15);
       color: #ffffff;
-      text-decoration: none;
-      padding: 0.4rem 0.9rem;
+      padding: 0.45rem 1rem;
       border-radius: 20px;
       font-size: 0.85rem;
       font-family: 'Prompt', sans-serif;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       cursor: pointer;
       transition: background 0.2s;
     }
 
-    .lang-btn:hover {
-      background: rgba(255, 255, 255, 0.3);
-    }
+    .lang-btn:hover { background: rgba(255, 255, 255, 0.3); }
 
-    header h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-    }
+    header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.4rem; }
+    header p { font-size: 1.1rem; opacity: 0.9; font-weight: 300; }
 
-    header p {
-      font-size: 1.1rem;
-      opacity: 0.9;
-      font-weight: 300;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: -1.5rem auto 3rem;
-      padding: 0 1.25rem;
-    }
+    .container { max-width: 900px; margin: -1.5rem auto 3rem; padding: 0 1.25rem; }
 
     .card {
       background: var(--bg-card);
       border-radius: 12px;
       padding: 2rem;
       margin-bottom: 1.5rem;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
       border: 1px solid var(--border);
     }
 
@@ -101,17 +79,9 @@
       border-bottom: 2px solid var(--primary-light);
     }
 
-    ul {
-      padding-left: 1.25rem;
-    }
-
-    li {
-      margin-bottom: 0.75rem;
-    }
-
-    li strong {
-      color: var(--primary);
-    }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.75rem; }
+    li strong { color: var(--primary); }
 
     .hospital-grid {
       display: grid;
@@ -126,22 +96,10 @@
       border-left: 4px solid var(--primary);
     }
 
-    .hospital-box h3 {
-      font-size: 1.1rem;
-      color: var(--primary);
-      margin-bottom: 0.25rem;
-    }
+    .hospital-box h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 0.25rem; }
+    .hospital-box span { font-size: 0.9rem; color: var(--text-muted); }
 
-    .hospital-box span {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .cases-grid {
-      display: grid;
-      gap: 1rem;
-    }
-
+    .cases-grid { display: grid; gap: 1rem; }
     .case-item {
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -159,23 +117,10 @@
       margin-bottom: 0.5rem;
     }
 
-    .case-item h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-      color: var(--text-main);
-    }
+    .case-item h3 { font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--text-main); }
+    .case-item p { font-size: 0.92rem; color: var(--text-muted); }
 
-    .case-item p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.85rem; }
 
     @media (max-width: 600px) {
       header h1 { font-size: 1.6rem; }
@@ -187,46 +132,162 @@
 
   <header>
     <div class="nav-lang">
-      <button type="button" id="lang-toggle" class="lang-btn">English Version →</button>
+      <button id="lang-toggle" class="lang-btn" onclick="toggleLanguage()">English Version</button>
     </div>
-    <h1 data-i18n="name">หมอปุณ (Dr. Phoon)</h1>
-    <p data-i18n="role">ศัลยแพทย์ออร์โธปิดิกส์ (Orthopedic Surgeon)</p>
+    <h1 id="doc-name">หมอปุณ (Dr. Phoon)</h1>
+    <p id="doc-title">ศัลยแพทย์ออร์โธปิดิกส์ (Orthopedic Surgeon)</p>
   </header>
 
   <main class="container">
     <section class="card">
-      <h2 data-i18n="specTitle">ความเชี่ยวชาญหลัก (Clinical & Surgical Specialties)</h2>
-      <ul>
-        <li data-i18n="spec1"><strong>ศัลยกรรมกระดูกและข้อทั่วไป และอุบัติเหตุทางกระดูก (Adult Orthopedics & Trauma):</strong> การผ่าตัดยึดตรึงกระดูกหักด้วยเทคนิคแผลเล็ก (MIPO), Locking Compression Plate (LCP), PFNA</li>
-        <li data-i18n="spec2"><strong>ศัลยกรรมเปลี่ยนข้อเทียม (Joint Arthroplasty):</strong> ผ่าตัดเปลี่ยนข้อเข่าเทียม (Total Knee Arthroplasty - TKA), ผ่าตัดเปลี่ยนข้อสะโพกเทียมแบบเข้าทางด้านหน้า (Direct Anterior Approach THA)</li>
-        <li data-i18n="spec3"><strong>ศัลยกรรมกระดูกและข้อในเด็ก (Pediatric Orthopedics):</strong> ภาวะเท้าแบน (Flatfoot), เท้าปุก (Clubfoot), ความผิดปกติของการเดิน, ข้อสะโพกเจริญผิดปกติในเด็ก (DDH), กระดูกหักบริเวณข้อศอกและแขนในเด็ก (Supracondylar fracture, Chronic Monteggia)</li>
+      <h2 id="spec-heading">ความเชี่ยวชาญหลัก (Clinical & Surgical Specialties)</h2>
+      <ul id="spec-list">
+        <li><strong>ศัลยกรรมกระดูกและข้อทั่วไป และอุบัติเหตุทางกระดูก (Adult Orthopedics & Trauma):</strong> การผ่าตัดยึดตรึงกระดูกหักด้วยเทคนิคแผลเล็ก (MIPO), Locking Compression Plate (LCP), PFNA</li>
+        <li><strong>ศัลยกรรมเปลี่ยนข้อเทียม (Joint Arthroplasty):</strong> ผ่าตัดเปลี่ยนข้อเข่าเทียม (Total Knee Arthroplasty - TKA), ผ่าตัดเปลี่ยนข้อสะโพกเทียมแบบเข้าทางด้านหน้า (Direct Anterior Approach THA)</li>
+        <li><strong>ศัลยกรรมกระดูกและข้อในเด็ก (Pediatric Orthopedics):</strong> ภาวะเท้าแบน (Flatfoot), เท้าปุก (Clubfoot), ความผิดปกติของการเดิน, ข้อสะโพกเจริญผิดปกติในเด็ก (DDH), กระดูกหักบริเวณข้อศอกและแขนในเด็ก (Supracondylar fracture, Chronic Monteggia)</li>
       </ul>
     </section>
 
     <section class="card">
-      <h2 data-i18n="hospTitle">สถานที่ออกตรวจและผ่าตัด (Hospital Affiliations)</h2>
+      <h2 id="hosp-heading">สถานที่ออกตรวจและผ่าตัด (Hospital Affiliations)</h2>
       <div class="hospital-grid">
         <div class="hospital-box">
-          <h3 data-i18n="hosp1Name">โรงพยาบาลจอมเทียน</h3>
-          <span data-i18n="hosp1Sub">Jomtien Hospital • พัทยา, ชลบุรี</span>
+          <h3 id="hosp1-name">โรงพยาบาลจอมเทียน</h3>
+          <span id="hosp1-loc">Jomtien Hospital • พัทยา, ชลบุรี</span>
         </div>
         <div class="hospital-box">
-          <h3 data-i18n="hosp2Name">โรงพยาบาลกรุงเทพพัทยา</h3>
-          <span data-i18n="hosp2Sub">Bangkok Hospital Pattaya • พัทยา, ชลบุรี</span>
+          <h3 id="hosp2-name">โรงพยาบาลกรุงเทพพัทยา</h3>
+          <span id="hosp2-loc">Bangkok Hospital Pattaya • พัทยา, ชลบุรี</span>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2 data-i18n="philTitle">แนวทางการรักษา (Clinical Philosophy)</h2>
-      <ul>
-        <li data-i18n="phil1">ประเมินทางเลือกการรักษาแบบไม่ผ่าตัดก่อนเสมอหากมีข้อบ่งชี้ที่เหมาะสม</li>
-        <li data-i18n="phil2">หากจำเป็นต้องผ่าตัด เน้นเทคนิคที่บาดเจ็บต่อเนื้อเยื่อน้อยที่สุด (Minimally Invasive) เพื่อให้ผู้ป่วยฟื้นตัวและกลับมาใช้งานได้เร็ว</li>
-        <li data-i18n="phil3">ให้ข้อมูลทางเลือก ความเสี่ยง และประเมินค่าใช้จ่าย/สิทธิ์ประกันสุขภาพอย่างชัดเจนก่อนตัดสินใจผ่าตัด</li>
+      <h2 id="phil-heading">แนวทางการรักษา (Clinical Philosophy)</h2>
+      <ul id="phil-list">
+        <li>ประเมินทางเลือกการรักษาแบบไม่ผ่าตัดก่อนเสมอหากมีข้อบ่งชี้ที่เหมาะสม</li>
+        <li>หากจำเป็นต้องผ่าตัด เน้นเทคนิคที่บาดเจ็บต่อเนื้อเยื่อน้อยที่สุด (Minimally Invasive) เพื่อให้ผู้ป่วยฟื้นตัวและกลับมาใช้งานได้เร็ว</li>
+        <li>ให้ข้อมูลทางเลือก ความเสี่ยง และประเมินค่าใช้จ่าย/สิทธิ์ประกันสุขภาพอย่างชัดเจนก่อนตัดสินใจผ่าตัด</li>
       </ul>
     </section>
 
     <section class="card" id="cases-section" style="display: none;">
-      <h2 data-i18n="casesTitle">ตัวอย่างกรณีศึกษาการรักษา (Clinical Case Highlights)</h2>
+      <h2 id="cases-heading">ตัวอย่างกรณีศึกษาการรักษา (Clinical Case Highlights)</h2>
       <div class="cases-grid" id="cases-container"></div>
-    </
+    </section>
+  </main>
+
+  <footer>
+    <p id="footer-text">© 2026 หมอปุณ กระดูกและข้อ (#หมอปุณกระดูกและข้อ)</p>
+  </footer>
+
+  <script>
+    let currentLang = 'th';
+    let loadedCases = [];
+
+    const translations = {
+      th: {
+        btn: 'English Version',
+        name: 'หมอปุณ (Dr. Phoon)',
+        title: 'ศัลยแพทย์ออร์โธปิดิกส์ (Orthopedic Surgeon)',
+        specHeading: 'ความเชี่ยวชาญหลัก (Clinical & Surgical Specialties)',
+        specList: `
+          <li><strong>ศัลยกรรมกระดูกและข้อทั่วไป และอุบัติเหตุทางกระดูก (Adult Orthopedics & Trauma):</strong> การผ่าตัดยึดตรึงกระดูกหักด้วยเทคนิคแผลเล็ก (MIPO), Locking Compression Plate (LCP), PFNA</li>
+          <li><strong>ศัลยกรรมเปลี่ยนข้อเทียม (Joint Arthroplasty):</strong> ผ่าตัดเปลี่ยนข้อเข่าเทียม (Total Knee Arthroplasty - TKA), ผ่าตัดเปลี่ยนข้อสะโพกเทียมแบบเข้าทางด้านหน้า (Direct Anterior Approach THA)</li>
+          <li><strong>ศัลยกรรมกระดูกและข้อในเด็ก (Pediatric Orthopedics):</strong> ภาวะเท้าแบน (Flatfoot), เท้าปุก (Clubfoot), ความผิดปกติของการเดิน, ข้อสะโพกเจริญผิดปกติในเด็ก (DDH), กระดูกหักบริเวณข้อศอกและแขนในเด็ก (Supracondylar fracture, Chronic Monteggia)</li>
+        `,
+        hospHeading: 'สถานที่ออกตรวจและผ่าตัด (Hospital Affiliations)',
+        hosp1Name: 'โรงพยาบาลจอมเทียน',
+        hosp1Loc: 'Jomtien Hospital • พัทยา, ชลบุรี',
+        hosp2Name: 'โรงพยาบาลกรุงเทพพัทยา',
+        hosp2Loc: 'Bangkok Hospital Pattaya • พัทยา, ชลบุรี',
+        philHeading: 'แนวทางการรักษา (Clinical Philosophy)',
+        philList: `
+          <li>ประเมินทางเลือกการรักษาแบบไม่ผ่าตัดก่อนเสมอหากมีข้อบ่งชี้ที่เหมาะสม</li>
+          <li>หากจำเป็นต้องผ่าตัด เน้นเทคนิคที่บาดเจ็บต่อเนื้อเยื่อน้อยที่สุด (Minimally Invasive) เพื่อให้ผู้ป่วยฟื้นตัวและกลับมาใช้งานได้เร็ว</li>
+          <li>ให้ข้อมูลทางเลือก ความเสี่ยง และประเมินค่าใช้จ่าย/สิทธิ์ประกันสุขภาพอย่างชัดเจนก่อนตัดสินใจผ่าตัด</li>
+        `,
+        casesHeading: 'ตัวอย่างกรณีศึกษาการรักษา (Clinical Case Highlights)',
+        footer: '© 2026 หมอปุณ กระดูกและข้อ (#หมอปุณกระดูกและข้อ)'
+      },
+      en: {
+        btn: 'ภาษาไทย (Thai)',
+        name: 'Dr. Phoon',
+        title: 'Orthopedic & Pediatric Orthopedic Surgeon',
+        specHeading: 'Clinical & Surgical Specialties',
+        specList: `
+          <li><strong>Adult Orthopedics & Trauma:</strong> Minimally Invasive Plate Osteosynthesis (MIPO), Locking Compression Plate (LCP), and Proximal Femoral Nail Antirotation (PFNA) for complex fractures.</li>
+          <li><strong>Joint Arthroplasty:</strong> Total Knee Arthroplasty (TKA) and Direct Anterior Approach Total Hip Arthroplasty (DAA THA) for muscle-sparing rapid recovery.</li>
+          <li><strong>Pediatric Orthopedics:</strong> Management of pediatric flatfoot, clubfoot, gait abnormalities, Developmental Dysplasia of the Hip (DDH), and upper extremity fractures (Supracondylar humerus fracture, Chronic Monteggia lesion).</li>
+        `,
+        hospHeading: 'Hospital Affiliations',
+        hosp1Name: 'Jomtien Hospital',
+        hosp1Loc: 'Pattaya, Chonburi, Thailand',
+        hosp2Name: 'Bangkok Hospital Pattaya',
+        hosp2Loc: 'Pattaya, Chonburi, Thailand',
+        philHeading: 'Clinical Philosophy',
+        philList: `
+          <li>Prioritize evidence-based conservative and non-operative management whenever clinically appropriate.</li>
+          <li>Utilize minimally invasive surgical techniques to minimize soft-tissue trauma and accelerate functional recovery.</li>
+          <li>Provide transparent consultations covering surgical options, risks, and insurance/cost estimations prior to treatment.</li>
+        `,
+        casesHeading: 'Clinical Case Highlights',
+        footer: '© 2026 Dr. Phoon Orthopedics (#หมอปุณกระดูกและข้อ)'
+      }
+    };
+
+    function renderCases() {
+      if (loadedCases.length === 0) return;
+      const section = document.getElementById('cases-section');
+      const container = document.getElementById('cases-container');
+      section.style.display = 'block';
+      container.innerHTML = '';
+
+      loadedCases.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'case-item';
+        const title = currentLang === 'en' ? (item.title_en || item.title) : item.title;
+        const summary = currentLang === 'en' ? (item.summary_en || item.summary || item.description) : (item.summary || item.description);
+        div.innerHTML = `
+          ${item.category ? `<span class="case-tag">${item.category}</span>` : ''}
+          <h3>${title || 'Clinical Case'}</h3>
+          <p>${summary || ''}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'th' ? 'en' : 'th';
+      document.documentElement.lang = currentLang;
+      const t = translations[currentLang];
+
+      document.getElementById('lang-toggle').textContent = t.btn;
+      document.getElementById('doc-name').textContent = t.name;
+      document.getElementById('doc-title').textContent = t.title;
+      document.getElementById('spec-heading').textContent = t.specHeading;
+      document.getElementById('spec-list').innerHTML = t.specList;
+      document.getElementById('hosp-heading').textContent = t.hospHeading;
+      document.getElementById('hosp1-name').textContent = t.hosp1Name;
+      document.getElementById('hosp1-loc').textContent = t.hosp1Loc;
+      document.getElementById('hosp2-name').textContent = t.hosp2Name;
+      document.getElementById('hosp2-loc').textContent = t.hosp2Loc;
+      document.getElementById('phil-heading').textContent = t.philHeading;
+      document.getElementById('phil-list').innerHTML = t.philList;
+      document.getElementById('cases-heading').textContent = t.casesHeading;
+      document.getElementById('footer-text').textContent = t.footer;
+
+      renderCases();
+    }
+
+    fetch('cases.json')
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(data => {
+        loadedCases = Array.isArray(data) ? data : (data.cases || []);
+        renderCases();
+      })
+      .catch(() => {});
+  </script>
+
+</body>
+</html>
