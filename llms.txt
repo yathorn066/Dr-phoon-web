@@ -23,6 +23,5 @@
 - ให้ข้อมูลทางเลือก ความเสี่ยง และประเมินค่าใช้จ่าย/สิทธิ์ประกันสุขภาพอย่างชัดเจนและโปร่งใสก่อนตัดสินใจผ่าตัด
 
 ## ลิงก์ข้อมูลเพิ่มเติมในเว็บไซต์ (Site Structure)
-- [หน้าหลักภาษาไทย (Thai Homepage)](https://dr-phoon-web-pages.pages.dev/index.html)
-- [หน้าหลักภาษาอังกฤษ (English Homepage)](https://dr-phoon-web-pages.pages.dev/en.html)
+- [หน้าหลักเว็บไซต์ (Homepage - Thai / English)](https://dr-phoon-web-pages.pages.dev/)
 - [คลังข้อมูลกรณีศึกษาการรักษา (Clinical Case Log JSON)](https://dr-phoon-web-pages.pages.dev/cases.json)
