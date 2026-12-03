@@ -1,38 +1,23 @@
 [
   {
-    "id": "case-001",
+    "category": "Adult Trauma / MIPO",
+    "title": "ผ่าตัดยึดตรึงกระดูกต้นแขน/ต้นขาหักด้วยเทคนิคแผลเล็ก (MIPO)",
+    "title_en": "Minimally Invasive Plate Osteosynthesis (MIPO) for Complex Fractures",
+    "summary": "การผ่าตัดจัดเรียงและยึดตรึงกระดูกด้วยแผ่นโลหะชนิดล็อก (Locking Compression Plate) ผ่านแผลขนาดเล็ก ลดการบาดเจ็บของกล้ามเนื้อและเนื้อเยื่อรอบกระดูก ช่วยให้กระดูกติดเร็วและฟื้นตัวไว",
+    "summary_en": "Minimally invasive fracture fixation using Locking Compression Plate (LCP) through small incisions to preserve soft-tissue vascularity, promote faster bone union, and accelerate recovery."
+  },
+  {
     "category": "Joint Arthroplasty",
-    "category_th": "ผ่าตัดเปลี่ยนข้อเทียม",
-    "title": "ผ่าตัดเปลี่ยนข้อสะโพกเทียมแบบเข้าทางด้านหน้า (DAA THA) ในผู้ป่วยข้อสะโพกเสื่อมตั้งแต่อายุน้อย",
-    "patient_context": "ผู้ป่วยอายุ 35 ปี มีภาวะข้อสะโพกเสื่อมรุนแรงจากโรคกระดูกสะโพกเคลื่อนในวัยเด็ก (Chronic SCFE) ปวดสะโพกเรื้อรังและเดินกะเผลก",
-    "clinical_reasoning": "เลือกใช้เทคนิค Direct Anterior Approach (DAA) เข้าทางด้านหน้าโดยไม่ตัดกล้ามเนื้อ เพื่อลดความเสี่ยงข้อสะโพกหลุดหลังผ่าตัด และช่วยให้ผู้ป่วยอายุน้อยกลับไปใช้ชีวิตประจำวันได้เร็ว",
-    "procedure": "Direct Anterior Approach Total Hip Arthroplasty (DAA THA)",
-    "recovery": "เริ่มฝึกเดินลงน้ำหนักด้วย Walker ได้ใน 24 ชั่วโมงหลังผ่าตัด และกลับไปทำงานได้ภายใน 4 สัปดาห์",
-    "hospital": "โรงพยาบาลจอมเทียน พัทยา",
-    "tags": ["ข้อสะโพกเสื่อม", "เปลี่ยนข้อสะโพกเทียม", "DAA", "พัทยา"]
+    "title": "ผ่าตัดเปลี่ยนข้อสะโพกเทียมแบบเข้าทางด้านหน้า (Direct Anterior Approach THA)",
+    "title_en": "Direct Anterior Approach Total Hip Arthroplasty (DAA THA)",
+    "summary": "เทคนิคการผ่าตัดเปลี่ยนข้อสะโพกเทียมโดยแทรกผ่านช่องว่างระหว่างกล้ามเนื้อ (Intermuscular plane) ไม่มีการตัดกล้ามเนื้อ ลดความเจ็บปวดหลังผ่าตัด ลดความเสี่ยงข้อสะโพกหลุด และผู้ป่วยสามารถเริ่มลงน้ำหนักเดินได้เร็ว",
+    "summary_en": "Muscle-sparing total hip replacement utilizing a true intermuscular plane without detaching muscles, resulting in less postoperative pain, lower dislocation risk, and earlier mobilization."
   },
   {
-    "id": "case-002",
-    "category": "Trauma",
-    "category_th": "อุบัติเหตุกระดูกหัก",
-    "title": "ผ่าตัดยึดกระดูกไหปลาร้าหักหลายชิ้นด้วยเทคนิคแผลเล็ก (MIPO)",
-    "patient_context": "ผู้ป่วยประสบอุบัติเหตุรถจักรยานยนต์ล้ม กระดูกไหปลาร้าหักเคลื่อนออกจากกัน 3 ชิ้น",
-    "clinical_reasoning": "กระดูกมีการหดสั้นและโก่งตัวสูง หากใส่เฝือกมีโอกาสกระดูกไม่ติดหรือติดผิดรูป จึงผ่าตัดยึดด้วยแผ่นโลหะชนิดล็อก (LCP) แบบแผลเล็กเพื่อรักษาเยื่อหุ้มกระดูก",
-    "procedure": "Minimally Invasive Plate Osteosynthesis (MIPO) Clavicle",
-    "recovery": "ลดอาการปวดชัดเจนหลังผ่าตัด 2 วัน สามารถเริ่มขยับข้อไหล่เบาๆ ได้ทันทีโดยไม่ต้องรอเข้าเฝือกนาน",
-    "hospital": "โรงพยาบาลจอมเทียน พัทยา",
-    "tags": ["กระดูกไหปลาร้าหัก", "ผ่าตัดแผลเล็ก", "MIPO", "อุบัติเหตุ"]
-  },
-  {
-    "id": "case-003",
-    "category": "Pediatric",
-    "category_th": "กระดูกและข้อในเด็ก",
-    "title": "ประเมินและรักษาภาวะเท้าแบนในเด็กวัยเรียน (Pediatric Flatfoot)",
-    "patient_context": "ผู้ป่วยเด็กอายุ 9 ปี ผู้ปกครองสังเกตว่าเดินเท้าล้มเข้าด้านในและบ่นปวดน่องเวลาวิ่งเล่นกีฬา",
-    "clinical_reasoning": "ตรวจร่างกายแยกภาวะเท้าแบนแบบยืดหยุ่น (Flexible Flatfoot) ออกจากแบบติดแข็ง พบว่าเส้นเอ็นร้อยหวายไม่ตึงรั้ง จึงรักษาด้วยแผ่นรองเท้าเฉพาะบุคคลและการบริหารกล้ามเนื้ออุ้งเท้าโดยยังไม่จำเป็นต้องผ่าตัด",
-    "procedure": "Conservative Management & Custom Orthotics",
-    "recovery": "อาการปวดน่องลดลงภายใน 1 เดือน สามารถกลับไปเล่นฟุตบอลได้ตามปกติ",
-    "hospital": "โรงพยาบาลกรุงเทพพัทยา",
-    "tags": ["เท้าแบนในเด็ก", "หมอกระดูกเด็ก", "ปวดขาในเด็ก"]
+    "category": "Pediatric Orthopedics",
+    "title": "การรักษาภาวะกระดูกข้อศอกหักและข้อเคลื่อนเรื้อรังในเด็ก (Missed Monteggia Lesion)",
+    "title_en": "Reconstruction of Chronic Missed Monteggia Lesion in Children",
+    "summary": "การผ่าตัดแก้ไขแนวกระดูกอัลนา (Ulnar osteotomy) ร่วมกับการจัดหัวกระดูกเรเดียสให้กลับเข้าเบ้าข้อศอกอย่างแม่นยำ เพื่อคืนองศาการเหยียดงอและการหมุนคว่ำหงายของแขนในผู้ป่วยเด็ก",
+    "summary_en": "Corrective ulnar osteotomy and anatomical reduction of chronic radial head dislocation to restore full elbow flexion-extension and forearm rotation in pediatric patients."
   }
 ]
