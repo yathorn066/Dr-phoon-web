@@ -11,8 +11,8 @@
     :root {
       --primary: #0f4c81;
       --primary-light: #e8f1f8;
+      --warning: #d97706;
       --danger: #dc2626;
-      --success: #059669;
       --text: #1e293b;
       --bg: #f1f5f9;
       --card: #ffffff;
@@ -123,15 +123,22 @@
 
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
     .btn-secondary { background: #475569; color: #fff; font-size: 0.85rem; padding: 0.5rem; }
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-      width: auto;
-      padding: 0.35rem 0.75rem;
-      font-size: 0.8rem;
-      margin-top: 0.5rem;
+    
+    .action-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
     }
+
+    .btn-sm {
+      width: auto;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger { background: var(--danger); color: #fff; }
 
     .status {
       margin-top: 0.75rem;
@@ -148,13 +155,14 @@
     .case-list-item {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.85rem;
+      padding: 0.9rem;
       margin-bottom: 0.75rem;
       background: #f8fafc;
     }
 
     .case-list-item h4 { font-size: 0.95rem; color: var(--primary); }
     .case-list-item p { font-size: 0.85rem; color: #475569; margin-top: 0.25rem; }
+    .hint-text { font-size: 0.8rem; color: #64748b; margin-top: 0.25rem; }
   </style>
 </head>
 <body>
@@ -176,9 +184,9 @@
     <div id="token-status" class="status"></div>
   </div>
 
-  <!-- ฟอร์มเพิ่มเคสใหม่ -->
-  <div class="card">
-    <h2>2. เพิ่มเคสใหม่ + อัปโหลดรูป X-ray</h2>
+  <!-- ฟอร์มเพิ่ม / แก้ไขเคส -->
+  <div class="card" id="form-card">
+    <h2 id="form-heading">2. เพิ่มเคสใหม่ + อัปโหลดรูป X-ray</h2>
     <form id="case-form" onsubmit="handlePublish(event)">
       <div class="form-group">
         <label for="category">หมวดหมู่การรักษา (Category)</label>
@@ -191,8 +199,9 @@
       </div>
 
       <div class="form-group">
-        <label for="image-file">รูปภาพประกอบ / X-ray (ไม่บังคับ - ย่อขนาดให้อัตโนมัติ)</label>
+        <label for="image-file">รูปภาพประกอบ / X-ray (ย่อขนาดให้อัตโนมัติ)</label>
         <input type="file" id="image-file" accept="image/*" onchange="previewImage(event)">
+        <p class="hint-text" id="image-hint">เลือกไฟล์รูปภาพจากมือถือ (หากไม่เลือก ระบบจะใช้รูปเดิมหรือแสดงเฉพาะข้อความ)</p>
         <div class="preview-box" id="preview-box">
           <img id="preview-img" src="" alt="Preview">
         </div>
@@ -219,6 +228,7 @@
       </div>
 
       <button type="submit" id="submit-btn" class="btn btn-primary">บันทึกและเผยแพร่ขึ้นเว็บไซต์</button>
+      <button type="button" id="cancel-edit-btn" class="btn btn-secondary" style="display:none; margin-top:0.5rem;" onclick="cancelEdit()">ยกเลิกการแก้ไข (กลับสู่โหมดเพิ่มเคสใหม่)</button>
       <div id="publish-status" class="status"></div>
     </form>
   </div>
@@ -237,6 +247,7 @@
 
   let currentCases = [];
   let casesFileSha = '';
+  let editingIndex = null; // เก็บตำแหน่งเคสที่กำลังแก้ไข (null = เพิ่มเคสใหม่)
 
   window.onload = () => {
     const savedToken = localStorage.getItem('dr_phoon_gh_token');
@@ -274,7 +285,6 @@
     }
   }
 
-  // ย่อขนาดรูปภาพให้กว้างไม่เกิน 1200px และแปลงเป็น Base64 JPEG
   function compressImageToBase64(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -307,7 +317,6 @@
     });
   }
 
-  // รองรับการเข้ารหัส UTF-8 ภาษาไทยสำหรับ GitHub API
   function utf8ToBase64(str) {
     return btoa(unescape(encodeURIComponent(str)));
   }
@@ -322,7 +331,7 @@
     if (!token) return;
 
     try {
-      const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/cases.json?ref=${BRANCH}`, {
+      const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/cases.json?ref=${BRANCH}&t=${Date.now()}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Accept': 'application/vnd.github.v3+json'
@@ -358,10 +367,60 @@
       div.innerHTML = `
         <h4>${index + 1}. ${item.title}</h4>
         <p>หมวดหมู่: ${item.category || '-'} ${item.image ? `• รูปภาพ: ${item.image}` : ''}</p>
-        <button class="btn btn-danger" onclick="deleteCase(${index})">ลบเคสนี้</button>
+        <div class="action-row">
+          <button class="btn btn-warning btn-sm" onclick="startEdit(${index})">แก้ไขเคสนี้</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteCase(${index})">ลบเคสนี้</button>
+        </div>
       `;
       listEl.appendChild(div);
     });
+  }
+
+  // ดึงข้อมูลเคสเก่าขึ้นไปใส่ฟอร์มเพื่อแก้ไข
+  function startEdit(index) {
+    editingIndex = index;
+    const item = currentCases[index];
+
+    document.getElementById('form-heading').textContent = `กำลังแก้ไขเคสที่ #${index + 1}`;
+    document.getElementById('category').value = item.category || 'Adult Trauma / MIPO';
+    document.getElementById('title-th').value = item.title || '';
+    document.getElementById('summary-th').value = item.summary || item.description || '';
+    document.getElementById('title-en').value = item.title_en || '';
+    document.getElementById('summary-en').value = item.summary_en || '';
+
+    const previewBox = document.getElementById('preview-box');
+    const previewImg = document.getElementById('preview-img');
+    const imageHint = document.getElementById('image-hint');
+
+    if (item.image) {
+      previewImg.src = item.image;
+      previewBox.style.display = 'block';
+      imageHint.textContent = `กำลังใช้รูปเดิม (${item.image}) • หากต้องการเปลี่ยนรูปให้กดเลือกไฟล์ใหม่`;
+    } else {
+      previewBox.style.display = 'none';
+      imageHint.textContent = 'เคสนี้ยังไม่มีรูป • สามารถเลือกรูปเพิ่มได้เลย';
+    }
+
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.textContent = 'บันทึกการแก้ไขเคสนี้';
+    submitBtn.className = 'btn btn-warning';
+    document.getElementById('cancel-edit-btn').style.display = 'block';
+
+    // เลื่อนหน้าจอขึ้นไปที่ฟอร์มอัตโนมัติ
+    document.getElementById('form-card').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function cancelEdit() {
+    editingIndex = null;
+    document.getElementById('case-form').reset();
+    document.getElementById('form-heading').textContent = '2. เพิ่มเคสใหม่ + อัปโหลดรูป X-ray';
+    document.getElementById('preview-box').style.display = 'none';
+    document.getElementById('image-hint').textContent = 'เลือกไฟล์รูปภาพจากมือถือ (หากไม่เลือก ระบบจะใช้รูปเดิมหรือแสดงเฉพาะข้อความ)';
+
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.textContent = 'บันทึกและเผยแพร่ขึ้นเว็บไซต์';
+    submitBtn.className = 'btn btn-primary';
+    document.getElementById('cancel-edit-btn').style.display = 'none';
   }
 
   async function handlePublish(event) {
@@ -378,27 +437,29 @@
 
     btn.disabled = true;
     statusEl.className = 'status loading';
-    statusEl.textContent = 'กำลังอัปโหลดข้อมูลเข้า GitHub...';
+    statusEl.textContent = 'กำลังบันทึกข้อมูลเข้า GitHub...';
 
     try {
       const fileInput = document.getElementById('image-file');
-      let uploadedFileName = '';
+      let finalImageName = (editingIndex !== null && currentCases[editingIndex].image)
+        ? currentCases[editingIndex].image
+        : '';
 
-      // 1. หากมีการเลือกรูป ให้อัปโหลดรูปขึ้น GitHub ก่อน
+      // หากมีการเลือกรูปใหม่ ให้อัปโหลดรูปขึ้น GitHub
       if (fileInput.files.length > 0) {
         statusEl.textContent = 'กำลังย่อขนาดและอัปโหลดรูป X-ray...';
         const file = fileInput.files[0];
         const base64Img = await compressImageToBase64(file);
-        uploadedFileName = `case-${Date.now()}.jpg`;
+        finalImageName = `case-${Date.now()}.jpg`;
 
-        const imgRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${uploadedFileName}`, {
+        const imgRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${finalImageName}`, {
           method: 'PUT',
           headers: {
             'Authorization': `Bearer ${token}`,
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            message: `Upload case image ${uploadedFileName}`,
+            message: `Upload case image ${finalImageName}`,
             content: base64Img,
             branch: BRANCH
           })
@@ -407,27 +468,39 @@
         if (!imgRes.ok) throw new Error('อัปโหลดรูปภาพไม่สำเร็จ');
       }
 
-      // 2. เพิ่มเคสใหม่ไว้บนสุดของรายการ
       statusEl.textContent = 'กำลังอัปเดตฐานข้อมูล cases.json...';
-      const newCase = {
+      const caseObj = {
         category: document.getElementById('category').value,
         title: document.getElementById('title-th').value.trim(),
         summary: document.getElementById('summary-th').value.trim(),
         title_en: document.getElementById('title-en').value.trim(),
         summary_en: document.getElementById('summary-en').value.trim()
       };
-      if (uploadedFileName) {
-        newCase.image = uploadedFileName;
+      if (finalImageName) {
+        caseObj.image = finalImageName;
       }
 
-      const updatedCases = [newCase, ...currentCases];
-      await saveCasesJson(token, updatedCases, `Add new case: ${newCase.title}`);
+      let updatedCases = [...currentCases];
+      let commitMsg = '';
 
-      // รีเซ็ตฟอร์มและโหลดรายการใหม่
-      document.getElementById('case-form').reset();
-      document.getElementById('preview-box').style.display = 'none';
+      if (editingIndex !== null) {
+        // อัปเดตเคสเดิมในตำแหน่งเดิม
+        updatedCases[editingIndex] = caseObj;
+        commitMsg = `Update case: ${caseObj.title}`;
+      } else {
+        // เพิ่มเคสใหม่ไว้บนสุด
+        updatedCases = [caseObj, ...updatedCases];
+        commitMsg = `Add new case: ${caseObj.title}`;
+      }
+
+      await saveCasesJson(token, updatedCases, commitMsg);
+
+      const wasEditing = editingIndex !== null;
+      cancelEdit();
       statusEl.className = 'status success';
-      statusEl.textContent = 'สำเร็จ! เผยแพร่เคสเรียบร้อยแล้ว (หน้าเว็บหลักจะอัปเดตภายใน 15–30 วินาที)';
+      statusEl.textContent = wasEditing
+        ? 'อัปเดตการแก้ไขเคสเรียบร้อยแล้ว (หน้าเว็บหลักจะอัปเดตภายใน 15–30 วินาที)'
+        : 'เพิ่มเคสใหม่เรียบร้อยแล้ว (หน้าเว็บหลักจะอัปเดตภายใน 15–30 วินาที)';
       await loadExistingCases();
 
     } catch (err) {
@@ -447,6 +520,7 @@
       const removed = currentCases[index];
       const updatedCases = currentCases.filter((_, i) => i !== index);
       await saveCasesJson(token, updatedCases, `Delete case: ${removed.title}`);
+      if (editingIndex === index) cancelEdit();
       statusEl.className = 'status success';
       statusEl.textContent = 'ลบเคสเรียบร้อยแล้ว (หน้าเว็บหลักจะอัปเดตภายใน 15–30 วินาที)';
       await loadExistingCases();
